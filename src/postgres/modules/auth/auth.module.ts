@@ -7,15 +7,20 @@ import { UserModel } from "../user/user.entity";
 import { JwtModule } from "@nestjs/jwt";
 import { AuthController } from "./auth.controller";
 import { AuthGuard } from "./auth.guard";
+import { HashingProvider } from "src/common/hashing/hashing.provider";
+import { ConfigModule, ConfigService } from "@nestjs/config";
 
 @Module({
     controllers: [AuthController],
     imports: [
         TypeOrmModule.forFeature([UserModel], 'POSTGRES_CONNECTION'),
-        JwtModule.register({
+        JwtModule.registerAsync({
             global: true,
-            secret: '12312352asdfnaidhqigh183',
-            signOptions: {expiresIn: '24h'}
+            imports: [ConfigModule],
+            inject: [ConfigService],
+            useFactory: async (configService: ConfigService) => ({
+                secret: configService.get<string>('JWT_SECRET')
+            })
         })
     ],
     providers:[ 
@@ -25,6 +30,13 @@ import { AuthGuard } from "./auth.guard";
             provide: AuthStrategy,
             useExisting: JwtStrategy 
         },
+        {
+            provide: 'HASHING_PROVIDER',
+            useFactory: () => {
+                return new HashingProvider(12);
+            }
+        },
+        JwtStrategy
     ],
     exports: [
         AuthGuard,

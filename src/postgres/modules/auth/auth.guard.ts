@@ -1,4 +1,4 @@
-import { CanActivate, ExecutionContext, Injectable, Logger } from "@nestjs/common";
+import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
 import { AuthStrategy } from "./auth-strategies/auth-strategy";
 
 @Injectable()
@@ -12,8 +12,6 @@ export class AuthGuard implements CanActivate {
         if(!payload) {
             return false;
         }
-
-        Logger.log(payload)
 
         request['user'] = payload;
         return true;

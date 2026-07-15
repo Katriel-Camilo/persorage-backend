@@ -12,7 +12,7 @@ export const databaseProviders = [
             username: configService.get('POSTGRES_CONNECTION_DB_USERNAME'),
             password: configService.get('POSTGRES_CONNECTION_DB_PASSWORD'),
             database: configService.get('POSTGRES_CONNECTION_DB_DATABASE'),
-            entities: [__dirname + '/../postgres/**/*.entity{.js,.ts}'],
+            entities: [__dirname + '/../../postgres/**/*.entity{.js,.ts}'],
             synchronize: true,
         })
     }
